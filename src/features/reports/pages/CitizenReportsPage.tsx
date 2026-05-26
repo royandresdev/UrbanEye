@@ -30,8 +30,16 @@ export function CitizenReportsPage() {
   } = useReportsDashboardState()
 
   return (
-    <main className='bg-base'>
-      <div className="mx-auto min-h-screen w-full max-w-md md:max-w-5xl lg:max-w-7xl p-4 text-fg-primary md:px-6 lg:px-8">
+    <main className="min-h-screen bg-base md:flex">
+      <UserSidebar
+        isOpen={isSidebarOpen}
+        onClose={() => {
+          setIsSidebarOpen(false)
+        }}
+        roleLabel="Ciudadano"
+      />
+
+      <div className="flex-1 mx-auto w-full max-w-md md:max-w-5xl lg:max-w-7xl p-4 text-fg-primary md:px-6 lg:px-8">
         <ReportPanelHeader
           onOpenSidebar={() => {
             setIsSidebarOpen(true)
@@ -127,14 +135,6 @@ export function CitizenReportsPage() {
             </div>
           </aside>
         </div>
-
-        <UserSidebar
-          isOpen={isSidebarOpen}
-          onClose={() => {
-            setIsSidebarOpen(false)
-          }}
-          roleLabel="Ciudadano"
-        />
       </div>
     </main>
   )
