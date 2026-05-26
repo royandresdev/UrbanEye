@@ -17,10 +17,6 @@ export function UserSidebar({ isOpen, onClose, roleLabel }: UserSidebarProps) {
   const { addNotification } = useNotifications()
 
   useEffect(() => {
-    if (!isOpen) {
-      return
-    }
-
     let isMounted = true
 
     void supabase.auth.getUser().then(({ data }) => {
@@ -34,7 +30,7 @@ export function UserSidebar({ isOpen, onClose, roleLabel }: UserSidebarProps) {
     return () => {
       isMounted = false
     }
-  }, [isOpen])
+  }, [])
 
   const handleSignOut = async () => {
     setIsSigningOut(true)
@@ -62,26 +58,29 @@ export function UserSidebar({ isOpen, onClose, roleLabel }: UserSidebarProps) {
     navigate('/auth', { replace: true })
   }
 
-  if (!isOpen) {
-    return null
-  }
-
   return (
-    <div className="fixed inset-0 z-50 flex">
-      <button
-        type="button"
-        onClick={onClose}
-        className="h-full flex-1 bg-brand-950/70"
-        aria-label="Cerrar menú lateral"
-      />
+    <div
+      className={`fixed inset-y-0 left-0 z-50 md:sticky md:top-0 md:z-0 md:h-screen md:w-72 border-r border-field-border-secondary bg-base transition-all duration-300 ${
+        isOpen ? 'flex w-72' : 'hidden md:flex'
+      }`}
+    >
+      {/* Backdrop overlay button: visible only on mobile when open */}
+      {isOpen && (
+        <button
+          type="button"
+          onClick={onClose}
+          className="fixed inset-0 -z-10 bg-brand-950/70 md:hidden"
+          aria-label="Cerrar menú lateral"
+        />
+      )}
 
-      <aside className="h-full w-72 border-l border-field-border-secondary bg-base p-4">
-        <div className="mb-4 flex items-center justify-between">
+      <aside className="flex h-full w-full flex-col p-4">
+        <div className="mb-6 flex items-center justify-between">
           <h2 className="text-lg font-semibold text-fg-primary">Usuario</h2>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-field-bg-secondary text-fg-secondary"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-field-bg-secondary text-fg-secondary md:hidden"
             aria-label="Cerrar sidebar"
           >
             <FiX className="h-4 w-4" />
@@ -96,17 +95,19 @@ export function UserSidebar({ isOpen, onClose, roleLabel }: UserSidebarProps) {
           <p className="break-all text-xs text-fg-secondary">{userEmail}</p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            void handleSignOut()
-          }}
-          disabled={isSigningOut}
-          className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm text-brand-950 disabled:opacity-60"
-        >
-          <FiLogOut className="h-4 w-4" />
-          {isSigningOut ? 'Cerrando sesión...' : 'Cerrar sesión'}
-        </button>
+        <div className="mt-auto">
+          <button
+            type="button"
+            onClick={() => {
+              void handleSignOut()
+            }}
+            disabled={isSigningOut}
+            className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm text-brand-950 disabled:opacity-60"
+          >
+            <FiLogOut className="h-4 w-4" />
+            {isSigningOut ? 'Cerrando sesión...' : 'Cerrar sesión'}
+          </button>
+        </div>
       </aside>
     </div>
   )

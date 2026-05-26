@@ -13,7 +13,7 @@ export function ReportPanelHeader({ onOpenSidebar, roleUser }: ReportPanelHeader
         <button
           type="button"
           onClick={onOpenSidebar}
-          className="flex h-10 w-10 items-center justify-center rounded-sm bg-field-bg-primary text-accent-500"
+          className="flex h-10 w-10 items-center justify-center rounded-sm bg-field-bg-primary text-accent-500 md:hidden"
           aria-label="Abrir menú de usuario"
         >
           <FiMenu className="h-5 w-5" />

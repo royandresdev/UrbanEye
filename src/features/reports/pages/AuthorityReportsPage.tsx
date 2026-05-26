@@ -27,13 +27,22 @@ export function AuthorityReportsPage() {
   const priorityReports = filteredReports.slice(0, 3)
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-md bg-base p-4 text-fg-primary">
-      <ReportPanelHeader
-        onOpenSidebar={() => {
-          setIsSidebarOpen(true)
+    <main className="min-h-screen bg-base md:flex text-fg-primary">
+      <UserSidebar
+        isOpen={isSidebarOpen}
+        onClose={() => {
+          setIsSidebarOpen(false)
         }}
-        roleUser="Autoridad"
+        roleLabel="Autoridad"
       />
+
+      <div className="flex-1 mx-auto w-full max-w-md md:max-w-5xl lg:max-w-7xl p-4 md:px-6 lg:px-8">
+        <ReportPanelHeader
+          onOpenSidebar={() => {
+            setIsSidebarOpen(true)
+          }}
+          roleUser="Autoridad"
+        />
 
       <section className="mb-4 grid grid-cols-3 gap-3">
         <StatCard label="Pendientes" value={operationalSummary.pending} />
@@ -213,13 +222,7 @@ export function AuthorityReportsPage() {
         ) : null}
       </section>
 
-      <UserSidebar
-        isOpen={isSidebarOpen}
-        onClose={() => {
-          setIsSidebarOpen(false)
-        }}
-        roleLabel="Autoridad"
-      />
+      </div>
     </main>
   )
 }
